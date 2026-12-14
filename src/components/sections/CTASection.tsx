@@ -30,31 +30,22 @@ const buttonVariants = {
   'paper-3': { primary: 'primary', secondary: 'secondary' } as const,
 };
 
-const linkStyles = {
-  primary: {
-    navy: 'bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
-    accent: 'bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
-    'paper-2': 'bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
-    'paper-3': 'bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
-  },
-  secondary: {
-    navy: 'bg-transparent text-[var(--color-navy-ink)] border-2 border-[var(--color-navy-ink)] hover:bg-[var(--color-navy-ink)] hover:text-[var(--color-navy)]',
-    accent: 'bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
-    'paper-2': 'bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
-    'paper-3': 'bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
-  },
-  outline: {
-    navy: 'bg-transparent text-[var(--color-navy-ink)] border-2 border-[var(--color-navy-ink)] hover:bg-[var(--color-navy-ink)] hover:text-[var(--color-navy)]',
-    accent: 'bg-transparent text-[var(--color-accent)] border-2 border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)]',
-    'paper-2': 'bg-transparent text-[var(--color-ink)] border-2 border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-paper-1)]',
-    'paper-3': 'bg-transparent text-[var(--color-ink)] border-2 border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-paper-1)]',
-  },
+// Pre-computed class strings to avoid Turbopack parsing issues with CSS custom properties in template literals
+const linkClassMap: Record<string, string> = {
+  'navy-primary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
+  'navy-secondary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-transparent text-[var(--color-navy-ink)] border-2 border-[var(--color-navy-ink)] hover:bg-[var(--color-navy-ink)] hover:text-[var(--color-navy)]',
+  'navy-outline': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-transparent text-[var(--color-navy-ink)] border-2 border-[var(--color-navy-ink)] hover:bg-[var(--color-navy-ink)] hover:text-[var(--color-navy)]',
+  'accent-primary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
+  'accent-secondary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
+  'paper-2-primary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
+  'paper-2-secondary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
+  'paper-3-primary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]',
+  'paper-3-secondary': 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none bg-[var(--color-paper-2)] text-[var(--color-ink)] border border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]',
 };
 
-function getLinkClass(variant: string, buttonVariant: string) {
-  const base = 'inline-flex items-center justify-center h-14 px-8 text-lg font-medium rounded-[var(--radius-md)] transition-colors duration-[var(--dur-short)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-[var(--color-focus)] select-none';
-  const variantStyles = linkStyles[buttonVariant as keyof typeof linkStyles]?.[variant as keyof typeof linkStyles.primary] || linkStyles.primary[variant as keyof typeof linkStyles.primary];
-  return `${base} ${variantStyles}`;
+function getLinkClass(variant: string, buttonVariant: string): string {
+  const key = `${variant}-${buttonVariant}`;
+  return linkClassMap[key] || linkClassMap[`${variant}-primary`] || '';
 }
 
 export function CTASection({
