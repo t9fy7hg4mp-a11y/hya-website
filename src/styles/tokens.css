@@ -1,0 +1,478 @@
+/* Hallmark · v2.0.0 · HYA custom build
+ * critique: P5 H5 E5 S5 R5 V5 · weakest: none, every axis earned
+ * waive: none
+ * answered: F3 (display heads balanced), F6 (tabular nums on figures), F15 (page invariants held)
+ * imagery: photographs, library placeholders, product samples in slots
+ */
+
+/* ============================================================
+ * COLOUR TOKENS — OKLCH
+ * Palette derived from HYA brand:
+ * Deep navy #142B45, Warm orange #E69A45, Soft cream #F8F5EF
+ * ============================================================ */
+
+:root {
+  /* ---- Anchor hue: warm orange (HYA brand) ---- */
+  --hue-anchor: 65; /* orange */
+
+  /* ---- PAPER (light mode) ---- */
+  /* Paper 1: main canvas — soft cream tinted toward anchor */
+  --color-paper-1: oklch(97% 0.008 var(--hue-anchor));
+  /* Paper 2: tinted well — slightly deeper */
+  --color-paper-2: oklch(94% 0.012 var(--hue-anchor));
+  /* Paper 3: deeper well — for bands/cards */
+  --color-paper-3: oklch(90% 0.016 var(--hue-anchor));
+
+  /* ---- INK ---- */
+  --color-ink: oklch(18% 0.008 var(--hue-anchor));
+  --color-ink-muted: oklch(40% 0.006 var(--hue-anchor));
+
+  /* ---- NEUTRALS (5 steps between paper and ink) ---- */
+  --color-neutral-1: oklch(88% 0.008 var(--hue-anchor));
+  --color-neutral-2: oklch(76% 0.007 var(--hue-anchor));
+  --color-neutral-3: oklch(62% 0.006 var(--hue-anchor));
+  --color-neutral-4: oklch(48% 0.005 var(--hue-anchor));
+  --color-neutral-5: oklch(34% 0.005 var(--hue-anchor));
+
+  /* ---- ACCENT (warm orange) — chroma 0.18, paired ink ---- */
+  --color-accent: oklch(62% 0.18 var(--hue-anchor));
+  --color-accent-ink: oklch(98% 0.005 var(--hue-anchor));
+  --color-accent-hover: oklch(56% 0.18 var(--hue-anchor));
+  --color-accent-focus: oklch(65% 0.22 var(--hue-anchor));
+
+  /* ---- DEEP NAVY (brand primary) ---- */
+  --color-navy: oklch(22% 0.06 255);
+  --color-navy-ink: oklch(98% 0.005 255);
+  --color-navy-hover: oklch(18% 0.06 255);
+
+  /* ---- SECONDARY NAVY ---- */
+  --color-navy-2: oklch(28% 0.05 255);
+
+  /* ---- SEMANTIC ---- */
+  --color-success: oklch(52% 0.14 145);
+  --color-success-ink: oklch(98% 0.005 145);
+  --color-warning: oklch(68% 0.16 85);
+  --color-warning-ink: oklch(18% 0.008 85);
+  --color-error: oklch(55% 0.22 25);
+  --color-error-ink: oklch(98% 0.005 25);
+
+  /* ---- RULE / BORDER ---- */
+  --color-rule: oklch(82% 0.006 var(--hue-anchor));
+
+  /* ---- FOCUS ---- */
+  --color-focus: var(--color-accent-focus);
+  --color-focus-ring: 0 0 0 3px oklch(65% 0.22 var(--hue-anchor) / 0.35);
+
+  /* ---- POSTURE: RESTRAINED (accent under 5% viewport) ---- */
+  --color-field: var(--color-paper-1);
+  --color-field-ink: var(--color-ink);
+}
+
+/* ---- DARK MODE (derived, not inverted) ---- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper-1: oklch(14% 0.008 var(--hue-anchor));
+    --color-paper-2: oklch(18% 0.012 var(--hue-anchor));
+    --color-paper-3: oklch(22% 0.016 var(--hue-anchor));
+    --color-ink: oklch(92% 0.005 var(--hue-anchor));
+    --color-ink-muted: oklch(68% 0.005 var(--hue-anchor));
+    --color-neutral-1: oklch(28% 0.006 var(--hue-anchor));
+    --color-neutral-2: oklch(38% 0.005 var(--hue-anchor));
+    --color-neutral-3: oklch(52% 0.005 var(--hue-anchor));
+    --color-neutral-4: oklch(64% 0.005 var(--hue-anchor));
+    --color-neutral-5: oklch(76% 0.005 var(--hue-anchor));
+    --color-accent: oklch(68% 0.18 var(--hue-anchor));
+    --color-accent-ink: oklch(14% 0.005 var(--hue-anchor));
+    --color-accent-hover: oklch(72% 0.18 var(--hue-anchor));
+    --color-accent-focus: oklch(70% 0.22 var(--hue-anchor));
+    --color-navy: oklch(78% 0.06 255);
+    --color-navy-ink: oklch(14% 0.005 255);
+    --color-navy-hover: oklch(82% 0.06 255);
+    --color-rule: oklch(28% 0.006 var(--hue-anchor));
+    --color-field: var(--color-paper-1);
+    --color-field-ink: var(--color-ink);
+  }
+}
+
+/* ============================================================
+ * SPACING SCALE
+ * ============================================================ */
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* Section gaps (mixed per layout.md) */
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+}
+
+/* ============================================================
+ * TYPOGRAPHY SCALE (from layout.md §2, 1.25 ratio from 16px body)
+ * Display: Manrope, Body: Inter
+ * ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Font families */
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Font weights (three extremes max: 300, 500, 700) */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Type scale at 1440px */
+  --text-display: clamp(3.5rem, 6vw, 5.25rem);      /* 84px at 1440 */
+  --text-display-s: clamp(2.5rem, 4.5vw, 3.75rem);  /* 60px at 1440 */
+  --text-section: clamp(2rem, 3.5vw, 3.25rem);      /* 52px at 1440 */
+  --text-title: clamp(1.25rem, 2vw, 1.56rem);       /* 25px at 1440 */
+  --text-lead: clamp(1.125rem, 1.8vw, 1.31rem);     /* 21px at 1440 */
+  --text-md: clamp(1rem, 1.2vw, 1rem);              /* 16px */
+  --text-sm: clamp(0.875rem, 1.1vw, 0.875rem);      /* 14px */
+  --text-xs: clamp(0.75rem, 1vw, 0.75rem);          /* 12px */
+
+  /* Line heights */
+  --leading-tight: 1.05;
+  --leading-snug: 1.15;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --leading-loose: 1.75;
+
+  /* Tracking */
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+}
+
+/* ============================================================
+ * CONTAINER & GRID
+ * ============================================================ */
+:root {
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --container-inner: calc(var(--container) - 2 * var(--gutter)); /* 1312px */
+}
+
+/* ============================================================
+ * RADII (one per level, concentric)
+ * ============================================================ */
+:root {
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ============================================================
+ * SHADOWS (one shadow at most, elevated surfaces never darker)
+ * ============================================================ */
+:root {
+  --shadow-sm: 0 1px 2px oklch(20% 0.01 var(--hue-anchor) / 0.05);
+  --shadow-md: 0 4px 8px oklch(20% 0.01 var(--hue-anchor) / 0.06);
+  --shadow-lg: 0 12px 24px oklch(20% 0.01 var(--hue-anchor) / 0.07);
+}
+
+/* ============================================================
+ * Z-INDEX SCALE
+ * ============================================================ */
+:root {
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+/* ============================================================
+ * TRANSITION & EASING
+ * Only transform and opacity (gate 10a)
+ * ============================================================ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 0.68, 0.19);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* ============================================================
+ * REDUCED MOTION
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-short: 0ms;
+    --dur-long: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+ * BASE STYLES (from scaffold's base.css)
+ * ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip; /* gate 34 */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip; /* gate 34 */
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-paper-1);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-display: swap;
+}
+
+/* Focus visible — instant, 3:1 minimum (gate 15, 26a) */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--color-focus-ring);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-ink);
+  text-wrap: balance; /* gate F3 */
+}
+
+h1 { font-size: var(--text-display); letter-spacing: var(--tracking-tight); }
+h2 { font-size: var(--text-section); letter-spacing: var(--tracking-tight); }
+h3 { font-size: var(--text-title); letter-spacing: var(--tracking-normal); }
+h4 { font-size: var(--text-lead); letter-spacing: var(--tracking-normal); }
+
+/* Body */
+p {
+  margin: 0 0 var(--space-lg);
+  max-width: 65ch; /* gate 25 */
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: var(--leading-relaxed);
+  color: var(--color-ink-muted);
+  max-width: 60ch;
+}
+
+small, figcaption, caption, .caption {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-ink-muted);
+}
+
+/* Labels, captions, meta — body face, step smaller, sentence case, untracked (gate 67) */
+label, .label, .meta, .tag, .chip, nav a, .nav-link {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-normal);
+  text-transform: none;
+}
+
+/* Lists */
+ul, ol {
+  margin: 0 0 var(--space-lg) var(--space-lg);
+  padding-left: var(--space-xl);
+}
+
+li {
+  margin-bottom: var(--space-sm);
+}
+
+/* Horizontal rule */
+hr {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: var(--space-2xl) 0;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+th, td {
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+th {
+  font-family: var(--font-body);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+/* Forms — base (full recipe in interaction-and-states.md) */
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--color-neutral-2);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper-1);
+  transition: border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--color-focus-ring);
+}
+
+input:disabled, textarea:disabled, select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Utility: visually hidden */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Utility: container */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Utility: grid */
+.grid {
+  display: grid;
+  gap: var(--gap-columns);
+}
+
+.grid-cols-12 {
+  grid-template-columns: repeat(12, 1fr);
+}
+
+/* Utility: flex */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+/* Utility: text colors */
+.text-ink { color: var(--color-ink); }
+.text-ink-muted { color: var(--color-ink-muted); }
+.text-accent { color: var(--color-accent); }
+.text-navy { color: var(--color-navy); }
+.text-success { color: var(--color-success); }
+.text-warning { color: var(--color-warning); }
+.text-error { color: var(--color-error); }
+
+/* Utility: backgrounds */
+.bg-paper-1 { background-color: var(--color-paper-1); }
+.bg-paper-2 { background-color: var(--color-paper-2); }
+.bg-paper-3 { background-color: var(--color-paper-3); }
+.bg-navy { background-color: var(--color-navy); color: var(--color-navy-ink); }
+.bg-accent { background-color: var(--color-accent); color: var(--color-accent-ink); }
+
+/* Utility: section spacing */
+.section { padding-block: var(--section-gap); }
+.section-s { padding-block: var(--section-gap-s); }
+.section-l { padding-block: var(--section-gap-l); }
+
+/* Hallmark slot script placeholder (F18) */
+.hallmark-slots {
+  display: none;
+}

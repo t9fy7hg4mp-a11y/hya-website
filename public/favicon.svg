@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- HYA Favicon -->
+  <circle cx="32" cy="32" r="30" fill="#142B45"/>
+  <g fill="#E69A45">
+    <rect x="26" y="18" width="12" height="28" rx="1.5"/>
+    <path d="M26 18 L14 18 C12 18 11 19.5 11 21.5 L11 44.5 C11 46.5 12 48 14 48 L26 48 Z" opacity="0.9"/>
+    <path d="M38 18 L50 18 C52 18 53 19.5 53 21.5 L53 44.5 C53 46.5 52 48 50 48 L38 48 Z" opacity="0.7"/>
+    <line x1="32" y1="20" x2="32" y2="46" stroke="#E69A45" stroke-width="1" opacity="0.5"/>
+    <g transform="translate(32, 32)">
+      <rect x="-1" y="-14" width="2" height="18" rx="1"/>
+      <ellipse cx="-6" cy="-10" rx="5" ry="2.5" transform="rotate(-25 -6 -10)"/>
+      <ellipse cx="6" cy="-10" rx="5" ry="2.5" transform="rotate(25 6 -10)"/>
+      <circle cx="0" cy="-16" r="2.5"/>
+    </g>
+  </g>
+</svg>

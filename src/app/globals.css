@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Import Hallmark design tokens — must be first */
+@import '../styles/tokens.css';
+
+/* Tailwind v4 theme configuration */
+@theme inline {
+  --color-background: var(--color-paper-1);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+/* Ensure body uses design tokens */
+body {
+  background-color: var(--color-paper-1);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
